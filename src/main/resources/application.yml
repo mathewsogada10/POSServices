@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: pos-services
+  datasource:
+    url: ${POS_DB_URL:jdbc:postgresql://localhost:5432/pos}
+    username: ${POS_DB_USER:pos}
+    password: ${POS_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 15
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+  shutdown: graceful
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,application/javascript
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+pos:
+  store-name: ${POS_STORE_NAME:Mogada Retail}
+  currency: ${POS_CURRENCY:KES}
+  zone: ${POS_TIME_ZONE:Africa/Nairobi}
+  admin-username: ${POS_ADMIN_USERNAME:admin}
+  admin-password: ${POS_ADMIN_PASSWORD:}
+  demo-data: ${POS_DEMO_DATA:false}
+  secure-cookies: ${POS_SECURE_COOKIES:false}
+  session-hours: ${POS_SESSION_HOURS:8}

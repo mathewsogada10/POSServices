@@ -1,0 +1,10 @@
+**/.git
+**/node_modules
+**/dist
+**/target
+**/.env
+**/.env.*
+POSAndroid
+*.docx
+**/test-results
+**/playwright-report
